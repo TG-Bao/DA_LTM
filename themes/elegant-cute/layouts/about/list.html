@@ -1,445 +1,857 @@
 {{ define "main" }}
 <!-- About Page Layout -->
 <div class="about-container">
-  <!-- Profile Section -->
-  <section class="profile-section">
-    <div class="profile-content">
-      <div class="profile-image">
-        <img src="{{ .Site.BaseURL }}images/avatar.png" alt="Trần Gia Bảo" />
-      </div>
-      <div class="profile-info">
-        <h1 class="profile-name">Trần Gia Bảo</h1>
-        <p class="personal-slogan">
-          "Code với đam mê, học với tâm huyết, sống với mục đích"
-        </p>
-        <div class="contact-info">
-          <div class="contact-item">
-            <i class="fas fa-phone"></i>
-            <span>0359222640</span>
-          </div>
-          <div class="contact-item">
-            <i class="fas fa-envelope"></i>
-            <span>tgbao.16102004@gmail.com</span>
-          </div>
-          <div class="contact-item">
-            <i class="fab fa-github"></i>
-            <a href="https://github.com/TG-Bao" target="_blank"
-              >github.com/TG-Bao</a
-            >
-          </div>
-          <div class="contact-item">
-            <i class="fas fa-map-marker-alt"></i>
-            <span>Thủ Đức, TP.HCM</span>
+  <!-- Language Switcher Tabs -->
+  <div class="lang-tabs">
+    <button class="lang-tab active" onclick="switchLanguage('vi')">
+      <img src="https://flagcdn.com/w20/vn.png" alt="VN"> Tiếng Việt
+    </button>
+    <button class="lang-tab" onclick="switchLanguage('en')">
+      <img src="https://flagcdn.com/w20/us.png" alt="EN"> English
+    </button>
+  </div>
+
+  <div id="lang-vi" class="lang-content">
+    <!-- Profile Section -->
+    <section class="profile-section">
+      <div class="profile-content">
+        <div class="profile-image">
+          <img src="{{ .Site.BaseURL }}images/avatar.png" alt="Trần Gia Bảo" />
+        </div>
+        <div class="profile-info">
+          <h1 class="profile-name">Trần Gia Bảo</h1>
+          <p class="personal-slogan">
+            "Code với đam mê, học với tâm huyết, sống với mục đích"
+          </p>
+          <div class="contact-info">
+            <div class="contact-item">
+              <i class="fas fa-phone"></i>
+              <span>0359222640</span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-envelope"></i>
+              <span>tgbao.16102004@gmail.com</span>
+            </div>
+            <div class="contact-item">
+              <i class="fab fa-github"></i>
+              <a href="https://github.com/TG-Bao" target="_blank"
+                >github.com/TG-Bao</a
+              >
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>Thủ Đức, TP.HCM</span>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Personal Introduction -->
-  <section class="personal-intro">
-    <h2>Xin chào! Tôi là Bảo 👋</h2>
-    <p>
-      Tôi là một sinh viên năm 4 ngành Công nghệ thông tin với niềm đam mê mãnh
-      liệt với lập trình và công nghệ. Không chỉ dừng lại ở việc học tập, tôi
-      còn tích cực tham gia các hoạt động thiện nguyện và phát triển bản thân
-      qua nhiều trải nghiệm thực tế.
-    </p>
-    <p>
-      Với tôi, lập trình không chỉ là một nghề mà còn là một nghệ thuật - nơi
-      tôi có thể biến những ý tưởng sáng tạo thành hiện thực. Tôi tin rằng công
-      nghệ có thể mang lại những thay đổi tích cực cho xã hội, và đó chính là
-      động lực thúc đẩy tôi không ngừng học hỏi và phát triển.
-    </p>
-  </section>
-
-  <!-- Education Section -->
-  <section class="education">
-    <h2>Hành trình học tập 🎓</h2>
-    <div class="education-item">
-      <h3>Đại học Công nghệ TP.HCM - Chuyên ngành Công nghệ phần mềm</h3>
-      <p><strong>Thời gian:</strong> 2022 - 2026 (Sinh viên năm 4)</p>
+    <!-- Personal Introduction -->
+    <section class="personal-intro">
+      <h2>Xin chào! Tôi là Bảo 👋</h2>
       <p>
-        <strong>Thành tích:</strong> Điểm tích lũy 3.62/4.0, được công nhận là
-        sinh viên tiêu biểu trong nhiều học kỳ. Đây là nơi tôi được trang bị nền
-        tảng vững chắc về lập trình và phát triển phần mềm.
+        Tôi là một sinh viên năm 4 ngành Công nghệ thông tin với niềm đam mê mãnh
+        liệt với lập trình và công nghệ. Không chỉ dừng lại ở việc học tập, tôi
+        còn tích cực tham gia các hoạt động thiện nguyện và phát triển bản thân
+        qua nhiều trải nghiệm thực tế.
       </p>
       <p>
-        <strong>Điều tôi học được:</strong> Không chỉ là kiến thức chuyên môn,
-        mà còn là tư duy logic, kỹ năng giải quyết vấn đề và tinh thần làm việc
-        nhóm. Mỗi dự án, mỗi bài tập đều là cơ hội để tôi trưởng thành hơn.
+        Với tôi, lập trình không chỉ là một nghề mà còn là một nghệ thuật - nơi
+        tôi có thể biến những ý tưởng sáng tạo thành hiện thực. Tôi tin rằng công
+        nghệ có thể mang lại những thay đổi tích cực cho xã hội, và đó chính là
+        động lực thúc đẩy tôi không ngừng học hỏi và phát triển.
       </p>
-    </div>
-  </section>
+    </section>
 
-  <!-- Skills Section -->
-  <section class="skills-section">
-    <h2>Kỹ năng & Công nghệ 💻</h2>
-    <div class="skills-grid">
-      <div class="skill-category">
-        <h3>Kỹ năng công nghệ</h3>
-        <div class="skill-tags">
-          <span class="skill-tag">HTML</span>
-          <span class="skill-tag">CSS</span>
-          <span class="skill-tag">JavaScript</span>
-          <span class="skill-tag">ReactJS</span>
-          <span class="skill-tag">Angular</span>
-          <span class="skill-tag">Next.js</span>
-          <span class="skill-tag">PHP</span>
-          <span class="skill-tag">ASP.NET Core</span>
-          <span class="skill-tag">Java</span>
-          <span class="skill-tag">Node.js</span>
-        </div>
+    <!-- Education Section -->
+    <section class="education">
+      <h2>Hành trình học tập 🎓</h2>
+      <div class="education-item">
+        <h3>Đại học Công nghệ TP.HCM - Chuyên ngành Công nghệ phần mềm</h3>
+        <p><strong>Thời gian:</strong> 2022 - 2026 (Sinh viên năm 4)</p>
+        <p>
+          <strong>Thành tích:</strong> Điểm tích lũy 3.62/4.0, được công nhận là
+          sinh viên tiêu biểu trong nhiều học kỳ. Đây là nơi tôi được trang bị nền
+          tảng vững chắc về lập trình và phát triển phần mềm.
+        </p>
+        <p>
+          <strong>Điều tôi học được:</strong> Không chỉ là kiến thức chuyên môn,
+          mà còn là tư duy logic, kỹ năng giải quyết vấn đề và tinh thần làm việc
+          nhóm. Mỗi dự án, mỗi bài tập đều là cơ hội để tôi trưởng thành hơn.
+        </p>
       </div>
-      <div class="skill-category">
-        <h3>Cơ sở dữ liệu</h3>
-        <div class="skill-tags">
-          <span class="skill-tag">SQL Server</span>
-          <span class="skill-tag">MySQL</span>
-          <span class="skill-tag">Supabase</span>
-        </div>
-      </div>
-      <div class="skill-category">
-        <h3>DevOps & Quản lý mã nguồn</h3>
-        <div class="skill-tags">
-          <span class="skill-tag">Docker</span>
-          <span class="skill-tag">Git</span>
-        </div>
-      </div>
-      <div class="skill-category">
-        <h3>Làm việc nhóm</h3>
-        <div class="skill-tags">
-          <span class="skill-tag">Trello</span>
-          <span class="skill-tag">Notion</span>
-        </div>
-      </div>
-      <div class="skill-category">
-        <h3>Khác</h3>
-        <div class="skill-tags">
-          <span class="skill-tag">Scratch</span>
-          <span class="skill-tag">CodeKitten</span>
-          <span class="skill-tag">WordPress</span>
-          <span class="skill-tag">n8n AI agent</span>
-        </div>
-      </div>
-      <div class="skill-category">
-        <h3>Kỹ năng mềm</h3>
-        <ul>
-          <li>Kinh nghiệm sử dụng, tự học và làm việc với AI</li>
-          <li>Tiếng anh giao tiếp</li>
-          <li>Kỹ năng tự học</li>
-        </ul>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Volunteer Activities Section -->
-  <section class="volunteer-section">
-    <h2>Hoạt động thiện nguyện ❤️</h2>
-    <p class="section-intro">
-      Tôi tin rằng việc chia sẻ và giúp đỡ cộng đồng là một phần quan trọng
-      trong cuộc sống. Dưới đây là những hoạt động thiện nguyện ý nghĩa mà tôi
-      đã tham gia:
-    </p>
-
-    <div class="volunteer-grid">
-      <div class="volunteer-item">
-        <div class="volunteer-image" onclick="openModal('volunteer1')">
-          <img
-            src="{{ .Site.BaseURL }}images/volunteer/tet-gift-distribution.png"
-            alt="Phát quà vui Tết"
-          />
-          <div class="image-overlay">
-            <i class="fas fa-search-plus"></i>
-            <span>Click để xem ảnh</span>
+    <!-- Skills Section -->
+    <section class="skills-section">
+      <h2>Kỹ năng & Công nghệ 💻</h2>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h3>Kỹ năng công nghệ</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">HTML</span>
+            <span class="skill-tag">CSS</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">ReactJS</span>
+            <span class="skill-tag">Angular</span>
+            <span class="skill-tag">Next.js</span>
+            <span class="skill-tag">PHP</span>
+            <span class="skill-tag">ASP.NET Core</span>
+            <span class="skill-tag">Java</span>
+            <span class="skill-tag">Node.js</span>
           </div>
         </div>
-        <div class="volunteer-content">
-          <h3>🎁 Phát quà vui Tết</h3>
-          <p><strong>Thời gian:</strong> Tết Nguyên Đán 2024, 2025</p>
-          <p>
-            Tham gia các chương trình phát quà Tết cho các gia đình có hoàn cảnh
-            khó khăn, trẻ em mồ côi và người già neo đơn. Mang lại niềm vui và
-            hy vọng trong những ngày đầu năm mới.
-          </p>
-        </div>
-      </div>
-
-      <div class="volunteer-item">
-        <div class="volunteer-image" onclick="openModal('volunteer2')">
-          <img
-            src="{{ .Site.BaseURL }}images/volunteer/image.png"
-            alt="hiến máu"
-          />
-          <div class="image-overlay">
-            <i class="fas fa-search-plus"></i>
-            <span>Click để xem ảnh</span>
+        <div class="skill-category">
+          <h3>Cơ sở dữ liệu</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">SQL Server</span>
+            <span class="skill-tag">MySQL</span>
+            <span class="skill-tag">Supabase</span>
           </div>
         </div>
-        <div class="volunteer-content">
-          <h3>🌊 Hiến máu</h3>
-          <p><strong>Thời gian:</strong>2021-2025</p>
-          <p>
-            Tham gia các hoạt động hiến máu để cứu sống người khác. Mỗi lần hiến
-            máu, tôi cảm thấy rất vui và hài lòng vì đã giúp được người khác.
-          </p>
-        </div>
-      </div>
-
-      <div class="volunteer-item">
-        <div class="volunteer-image" onclick="openModal('volunteer3')">
-          <img
-            src="{{ .Site.BaseURL }}images/volunteer/hospital-gift.png"
-            alt="Phát quà ở Trại trẻ"
-          />
-          <div class="image-overlay">
-            <i class="fas fa-search-plus"></i>
-            <span>Click để xem ảnh</span>
+        <div class="skill-category">
+          <h3>DevOps & Quản lý mã nguồn</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Docker</span>
+            <span class="skill-tag">Git</span>
           </div>
         </div>
-        <div class="volunteer-content">
-          <h3>🏥 Phát quà ở Trại trẻ</h3>
-          <p><strong>Thời gian:</strong> 2023 - 2024</p>
-          <p>
-            Hỗ trợ trẻ em tại Trại trẻ và phát quà và động viên tinh thần cho
-            những người đang điều trị. Mang lại niềm an ủi và hy vọng trong
-            những lúc khó khăn.
-          </p>
-        </div>
-      </div>
-
-      <div class="volunteer-item">
-        <div class="volunteer-image" onclick="openModal('volunteer4')">
-          <img
-            src="{{ .Site.BaseURL }}images/volunteer/food-preparation.png"
-            alt="Thăm trại trẻ mồ côi"
-          />
-          <div class="image-overlay">
-            <i class="fas fa-search-plus"></i>
-            <span>Click để xem ảnh</span>
+        <div class="skill-category">
+          <h3>Làm việc nhóm</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Trello</span>
+            <span class="skill-tag">Notion</span>
           </div>
         </div>
-        <div class="volunteer-content">
-          <h3>👴👵 Thăm trại dưỡng lão & trại trẻ mồ côi</h3>
-          <p><strong>Thời gian:</strong> 2023 - 2024 (Định kỳ)</p>
-          <p>
-            Thường xuyên thăm hỏi và chăm sóc người già tại các trại dưỡng lão,
-            dạy học và vui chơi với trẻ em mồ côi. Mang lại tình yêu thương và
-            sự quan tâm cho những người cần được chăm sóc nhất.
-          </p>
+        <div class="skill-category">
+          <h3>Khác</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Scratch</span>
+            <span class="skill-tag">CodeKitten</span>
+            <span class="skill-tag">WordPress</span>
+            <span class="skill-tag">n8n AI agent</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h3>Kỹ năng mềm</h3>
+          <ul>
+            <li>Kinh nghiệm sử dụng, tự học và làm việc với AI</li>
+            <li>Tiếng anh giao tiếp</li>
+            <li>Kỹ năng tự học</li>
+          </ul>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Hobbies Section -->
-  <section class="hobbies-section">
-    <h2>Sở thích & Hoạt động cá nhân 🎯</h2>
-    <p class="section-intro">
-      Ngoài công việc và học tập, tôi cũng có những sở thích và hoạt động giúp
-      tôi cân bằng cuộc sống và phát triển bản thân:
-    </p>
-    <div class="hobby-tags">
-      <span class="hobby-tag">⚽ Đá bóng</span>
-      <span class="hobby-tag">🏸 Cầu lông</span>
-      <span class="hobby-tag">✈️ Du lịch</span>
-      <span class="hobby-tag">💪 Gym</span>
-      <span class="hobby-tag">📖 Đọc sách</span>
-      <span class="hobby-tag">🎵 Nghe nhạc</span>
-      <span class="hobby-tag">🎮 Game</span>
-      <span class="hobby-tag">☕ Cafe</span>
-    </div>
-  </section>
+    <!-- Volunteer Activities Section -->
+    <section class="volunteer-section">
+      <h2>Hoạt động thiện nguyện ❤️</h2>
+      <p class="section-intro">
+        Tôi tin rằng việc chia sẻ và giúp đỡ cộng đồng là một phần quan trọng
+        trong cuộc sống. Dưới đây là những hoạt động thiện nguyện ý nghĩa mà tôi
+        đã tham gia:
+      </p>
 
-  <!-- Awards Section -->
-  <section class="awards">
-    <h2>Những dấu ấn đáng nhớ 🏆</h2>
-    <div class="awards-grid">
-      <div class="award-item">
-        <h3>🥉 Giải 3 HUTECH's Net Cracking Challenge - 2024</h3>
-        <p>
-          Cuộc thi về bảo mật mạng đã giúp tôi hiểu sâu hơn về cybersecurity và
-          tầm quan trọng của việc bảo vệ dữ liệu.
-        </p>
-      </div>
-      <div class="award-item">
-        <h3>🥉 Giải 3 IQ toán học cấp Khoa – 2024</h3>
-        <p>
-          Một trải nghiệm thú vị khi được thử thách tư duy logic và khả năng
-          giải quyết vấn đề dưới áp lực thời gian.
-        </p>
-      </div>
-      <div class="award-item">
-        <h3>🏅 Top 6 cuộc thi Tư duy đổi mới sáng tạo cấp Trường - 2023</h3>
-        <p>
-          Nơi tôi học được cách tư duy sáng tạo và đưa ra những giải pháp đột
-          phá cho các vấn đề thực tế.
-        </p>
-      </div>
-      <div class="award-item">
-        <h3>⭐ Sinh viên tiêu biểu nhiều kỳ học</h3>
-        <p>
-          Điều này không chỉ là thành tích mà còn là động lực để tôi tiếp tục nỗ
-          lực và phát triển bản thân.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Projects Section -->
-  <section class="projects">
-    <h2>Những dự án tôi đã làm 💻</h2>
-    <div class="projects-grid">
-      <div class="project-item">
-        <h3>🚀 Website quản lý khảo thí thông minh</h3>
-        <p>
-          <strong>Thời gian:</strong> 3/2025 - 5/2025 |
-          <strong>Vai trò:</strong> Team Leader & Fullstack Developer
-        </p>
-        <p>
-          <strong>Ý tưởng:</strong> Tạo ra một hệ thống quản lý thi cử toàn
-          diện, từ việc quản lý sinh viên, giám thị, lịch thi đến xử lý sự cố và
-          vi phạm. Điểm đặc biệt là tích hợp AI chatbot để hỗ trợ sinh viên
-          24/7.
-        </p>
-        <p><strong>Công nghệ:</strong> HTML, CSS, JavaScript, n8n AI Agent</p>
-        <p>
-          <strong>Học được gì:</strong> Đây là dự án đầu tiên tôi làm team
-          leader, học được cách phân chia công việc, quản lý tiến độ và làm việc
-          với AI. Cảm giác thật tuyệt khi thấy hệ thống hoạt động mượt mà!
-        </p>
-      </div>
-
-      <div class="project-item">
-        <h3>🏗️ Hệ thống quản lý logistics với Clean Architecture</h3>
-        <p>
-          <strong>Thời gian:</strong> 5/2025 - 10/2025 |
-          <strong>Vai trò:</strong> Fullstack Developer & Tester
-        </p>
-        <p>
-          <strong>Ý tưởng:</strong> Xây dựng hệ thống quản lý chuỗi cung ứng
-          hoàn chỉnh, áp dụng mô hình Clean Architecture để code dễ bảo trì và
-          mở rộng.
-        </p>
-        <p><strong>Công nghệ:</strong> C#/.NET, Clean Architecture</p>
-        <p>
-          <strong>Học được gì:</strong> Lần đầu tiên làm việc theo mô hình
-          Scrum, học được cách viết code sạch, kiểm thử và làm việc nhóm hiệu
-          quả. Cũng là lần đầu tôi thực sự hiểu về kiến trúc phần mềm!
-        </p>
-      </div>
-
-      <div class="project-item">
-        <h3>🍕 Website bán thức ăn nhanh - Cuộc thi đầu tiên</h3>
-        <p>
-          <strong>Thời gian:</strong> 8/2023 - 10/2023 |
-          <strong>Vai trò:</strong> Fullstack Developer
-        </p>
-        <p>
-          <strong>Ý tưởng:</strong> Dự án đầu tiên khi tham gia cuộc thi "My
-          first Website" cấp khoa. Tạo ra một website bán thức ăn nhanh với giao
-          diện thân thiện.
-        </p>
-        <p><strong>Công nghệ:</strong> WordPress, các plugin AI</p>
-        <p>
-          <strong>Học được gì:</strong> Dự án này đã mở ra cho tôi thế giới của
-          web development và AI. Tôi bắt đầu hiểu rằng công nghệ có thể giúp
-          chúng ta làm mọi thứ dễ dàng hơn!
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Certificates Section -->
-  <section class="certificates">
-    <h2>Hành trình chứng nhận 📜</h2>
-    <p class="section-intro">
-      Tôi luôn tin rằng việc học không bao giờ dừng lại. Dưới đây là những chứng
-      chỉ tôi đã đạt được trong quá trình phát triển bản thân:
-    </p>
-    <div class="certificates-grid">
-      <div class="certificate-item-text">
-        <h3>🎯 JavaScript Essentials 1 & 2 - Cisco (2025)</h3>
-        <p>
-          Hai khóa học quan trọng giúp tôi nắm vững JavaScript từ cơ bản đến
-          nâng cao. Đây là nền tảng cho mọi dự án web của tôi.
-        </p>
-      </div>
-      <div class="certificate-item-text">
-        <h3>🌐 Network Basics - Cisco NetAcad (2025)</h3>
-        <p>
-          Hiểu về mạng máy tính giúp tôi có cái nhìn tổng quan hơn về cách các
-          ứng dụng hoạt động trên internet.
-        </p>
-      </div>
-      <div class="certificate-item-text">
-        <h3>🗣️ TOEIC 500+ (2024)</h3>
-        <p>
-          Chứng chỉ tiếng Anh quan trọng, giúp tôi tiếp cận được nhiều tài liệu
-          và cộng đồng lập trình quốc tế.
-        </p>
-      </div>
-      <div class="certificate-item-text">
-        <h3>🤝 Kỹ năng giao tiếp & làm việc nhóm (2025)</h3>
-        <p>
-          Kỹ năng mềm không kém phần quan trọng, giúp tôi làm việc hiệu quả hơn
-          trong các dự án nhóm.
-        </p>
-      </div>
-    </div>
-
-    <div class="certificate-gallery">
-      <h3>Hình ảnh chứng chỉ</h3>
-      <div class="certificate-grid">
-        <div class="certificate-item" onclick="openModal('cert1')">
-          <img
-            src="{{ .Site.BaseURL }}images/certificates/javascript-essentials.png"
-            alt="JavaScript Essentials 1 - Cisco"
-          />
-          <div class="certificate-overlay">
-            <h4>JavaScript Essentials 1</h4>
-            <p>Cisco NetAcad</p>
-            <span class="certificate-date">27/09/2025</span>
-            <div class="click-hint">
+      <div class="volunteer-grid">
+        <div class="volunteer-item">
+          <div class="volunteer-image" onclick="openModal('volunteer1')">
+            <img
+              src="{{ .Site.BaseURL }}images/volunteer/tet-gift-distribution.png"
+              alt="Phát quà vui Tết"
+            />
+            <div class="image-overlay">
               <i class="fas fa-search-plus"></i>
-              <span>Click để xem</span>
+              <span>Click để xem ảnh</span>
+            </div>
+          </div>
+          <div class="volunteer-content">
+            <h3>🎁 Phát quà vui Tết</h3>
+            <p><strong>Thời gian:</strong> Tết Nguyên Đán 2024, 2025</p>
+            <p>
+              Tham gia các chương trình phát quà Tết cho các gia đình có hoàn cảnh
+              khó khăn, trẻ em mồ côi và người già neo đơn. Mang lại niềm vui và
+              hy vọng trong những ngày đầu năm mới.
+            </p>
+          </div>
+        </div>
+
+        <div class="volunteer-item">
+          <div class="volunteer-image" onclick="openModal('volunteer2')">
+            <img
+              src="{{ .Site.BaseURL }}images/volunteer/image.png"
+              alt="hiến máu"
+            />
+            <div class="image-overlay">
+              <i class="fas fa-search-plus"></i>
+              <span>Click để xem ảnh</span>
+            </div>
+          </div>
+          <div class="volunteer-content">
+            <h3>🌊 Hiến máu</h3>
+            <p><strong>Thời gian:</strong>2021-2025</p>
+            <p>
+              Tham gia các hoạt động hiến máu để cứu sống người khác. Mỗi lần hiến
+              máu, tôi cảm thấy rất vui và hài lòng vì đã giúp được người khác.
+            </p>
+          </div>
+        </div>
+
+        <div class="volunteer-item">
+          <div class="volunteer-image" onclick="openModal('volunteer3')">
+            <img
+              src="{{ .Site.BaseURL }}images/volunteer/hospital-gift.png"
+              alt="Phát quà ở Trại trẻ"
+            />
+            <div class="image-overlay">
+              <i class="fas fa-search-plus"></i>
+              <span>Click để xem ảnh</span>
+            </div>
+          </div>
+          <div class="volunteer-content">
+            <h3>🏥 Phát quà ở Trại trẻ</h3>
+            <p><strong>Thời gian:</strong> 2023 - 2024</p>
+            <p>
+              Hỗ trợ trẻ em tại Trại trẻ và phát quà và động viên tinh thần cho
+              những người đang điều trị. Mang lại niềm an ủi và hy vọng trong
+              những lúc khó khăn.
+            </p>
+          </div>
+        </div>
+
+        <div class="volunteer-item">
+          <div class="volunteer-image" onclick="openModal('volunteer4')">
+            <img
+              src="{{ .Site.BaseURL }}images/volunteer/food-preparation.png"
+              alt="Thăm trại trẻ mồ côi"
+            />
+            <div class="image-overlay">
+              <i class="fas fa-search-plus"></i>
+              <span>Click để xem ảnh</span>
+            </div>
+          </div>
+          <div class="volunteer-content">
+            <h3>👴👵 Thăm trại dưỡng lão & trại trẻ mồ côi</h3>
+            <p><strong>Thời gian:</strong> 2023 - 2024 (Định kỳ)</p>
+            <p>
+              Thường xuyên thăm hỏi và chăm sóc người già tại các trại dưỡng lão,
+              dạy học và vui chơi với trẻ em mồ côi. Mang lại tình yêu thương và
+              sự quan tâm cho những người cần được chăm sóc nhất.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hobbies Section -->
+    <section class="hobbies-section">
+      <h2>Sở thích & Hoạt động cá nhân 🎯</h2>
+      <p class="section-intro">
+        Ngoài công việc và học tập, tôi cũng có những sở thích và hoạt động giúp
+        tôi cân bằng cuộc sống và phát triển bản thân:
+      </p>
+      <div class="hobby-tags">
+        <span class="hobby-tag">⚽ Đá bóng</span>
+        <span class="hobby-tag">🏸 Cầu lông</span>
+        <span class="hobby-tag">✈️ Du lịch</span>
+        <span class="hobby-tag">💪 Gym</span>
+        <span class="hobby-tag">📖 Đọc sách</span>
+        <span class="hobby-tag">🎵 Nghe nhạc</span>
+        <span class="hobby-tag">🎮 Game</span>
+        <span class="hobby-tag">☕ Cafe</span>
+      </div>
+    </section>
+
+    <!-- Awards Section -->
+    <section class="awards">
+      <h2>Những dấu ấn đáng nhớ 🏆</h2>
+      <div class="awards-grid">
+        <div class="award-item">
+          <h3>🥉 Giải 3 HUTECH's Net Cracking Challenge - 2024</h3>
+          <p>
+            Cuộc thi về bảo mật mạng đã giúp tôi hiểu sâu hơn về cybersecurity và
+            tầm quan trọng của việc bảo vệ dữ liệu.
+          </p>
+        </div>
+        <div class="award-item">
+          <h3>🥉 Giải 3 IQ toán học cấp Khoa – 2024</h3>
+          <p>
+            Một trải nghiệm thú vị khi được thử thách tư duy logic và khả năng
+            giải quyết vấn đề dưới áp lực thời gian.
+          </p>
+        </div>
+        <div class="award-item">
+          <h3>🏅 Top 6 cuộc thi Tư duy đổi mới sáng tạo cấp Trường - 2023</h3>
+          <p>
+            Nơi tôi học được cách tư duy sáng tạo và đưa ra những giải pháp đột
+            phá cho các vấn đề thực tế.
+          </p>
+        </div>
+        <div class="award-item">
+          <h3>⭐ Sinh viên tiêu biểu nhiều kỳ học</h3>
+          <p>
+            Điều này không chỉ là thành tích mà còn là động lực để tôi tiếp tục nỗ
+            lực và phát triển bản thân.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects">
+      <h2>Những dự án tôi đã làm 💻</h2>
+      <div class="projects-grid">
+        <div class="project-item">
+          <h3>🚀 Website quản lý khảo thí thông minh</h3>
+          <p>
+            <strong>Thời gian:</strong> 3/2025 - 5/2025 |
+            <strong>Vai trò:</strong> Team Leader & Fullstack Developer
+          </p>
+          <p>
+            <strong>Ý tưởng:</strong> Tạo ra một hệ thống quản lý thi cử toàn
+            diện, từ việc quản lý sinh viên, giám thị, lịch thi đến xử lý sự cố và
+            vi phạm. Điểm đặc biệt là tích hợp AI chatbot để hỗ trợ sinh viên
+            24/7.
+          </p>
+          <p><strong>Công nghệ:</strong> HTML, CSS, JavaScript, n8n AI Agent</p>
+          <p>
+            <strong>Học được gì:</strong> Đây là dự án đầu tiên tôi làm team
+            leader, học được cách phân chia công việc, quản lý tiến độ và làm việc
+            với AI. Cảm giác thật tuyệt khi thấy hệ thống hoạt động mượt mà!
+          </p>
+        </div>
+
+        <div class="project-item">
+          <h3>🏗️ Hệ thống quản lý logistics với Clean Architecture</h3>
+          <p>
+            <strong>Thời gian:</strong> 5/2025 - 10/2025 |
+            <strong>Vai trò:</strong> Fullstack Developer & Tester
+          </p>
+          <p>
+            <strong>Ý tưởng:</strong> Xây dựng hệ thống quản lý chuỗi cung ứng
+            hoàn chỉnh, áp dụng mô hình Clean Architecture để code dễ bảo trì và
+            mở rộng.
+          </p>
+          <p><strong>Công nghệ:</strong> C#/.NET, Clean Architecture</p>
+          <p>
+            <strong>Học được gì:</strong> Lần đầu tiên làm việc theo mô hình
+            Scrum, học được cách viết code sạch, kiểm thử và làm việc nhóm hiệu
+            quả. Cũng là lần đầu tôi thực sự hiểu về kiến trúc phần mềm!
+          </p>
+        </div>
+
+        <div class="project-item">
+          <h3>🍕 Website bán thức ăn nhanh - Cuộc thi đầu tiên</h3>
+          <p>
+            <strong>Thời gian:</strong> 8/2023 - 10/2023 |
+            <strong>Vai trò:</strong> Fullstack Developer
+          </p>
+          <p>
+            <strong>Ý tưởng:</strong> Dự án đầu tiên khi tham gia cuộc thi "My
+            first Website" cấp khoa. Tạo ra một website bán thức ăn nhanh với giao
+            diện thân thiện.
+          </p>
+          <p><strong>Công nghệ:</strong> WordPress, các plugin AI</p>
+          <p>
+            <strong>Học được gì:</strong> Dự án này đã mở ra cho tôi thế giới của
+            web development và AI. Tôi bắt đầu hiểu rằng công nghệ có thể giúp
+            chúng ta làm mọi thứ dễ dàng hơn!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certificates Section -->
+    <section class="certificates">
+      <h2>Hành trình chứng nhận 📜</h2>
+      <p class="section-intro">
+        Tôi luôn tin rằng việc học không bao giờ dừng lại. Dưới đây là những chứng
+        chỉ tôi đã đạt được trong quá trình phát triển bản thân:
+      </p>
+      <div class="certificates-grid">
+        <div class="certificate-item-text">
+          <h3>🎯 JavaScript Essentials 1 & 2 - Cisco (2025)</h3>
+          <p>
+            Hai khóa học quan trọng giúp tôi nắm vững JavaScript từ cơ bản đến
+            nâng cao. Đây là nền tảng cho mọi dự án web của tôi.
+          </p>
+        </div>
+        <div class="certificate-item-text">
+          <h3>🌐 Network Basics - Cisco NetAcad (2025)</h3>
+          <p>
+            Hiểu về mạng máy tính giúp tôi có cái nhìn tổng quan hơn về cách các
+            ứng dụng hoạt động trên internet.
+          </p>
+        </div>
+        <div class="certificate-item-text">
+          <h3>🗣️ TOEIC 500+ (2024)</h3>
+          <p>
+            Chứng chỉ tiếng Anh quan trọng, giúp tôi tiếp cận được nhiều tài liệu
+            và cộng đồng lập trình quốc tế.
+          </p>
+        </div>
+        <div class="certificate-item-text">
+          <h3>🤝 Kỹ năng giao tiếp & làm việc nhóm (2025)</h3>
+          <p>
+            Kỹ năng mềm không kém phần quan trọng, giúp tôi làm việc hiệu quả hơn
+            trong các dự án nhóm.
+          </p>
+        </div>
+      </div>
+
+      <div class="certificate-gallery">
+        <h3>Hình ảnh chứng chỉ</h3>
+        <div class="certificate-grid">
+          <div class="certificate-item" onclick="openModal('cert1')">
+            <img
+              src="{{ .Site.BaseURL }}images/certificates/javascript-essentials.png"
+              alt="JavaScript Essentials 1 - Cisco"
+            />
+            <div class="certificate-overlay">
+              <h4>JavaScript Essentials 1</h4>
+              <p>Cisco NetAcad</p>
+              <span class="certificate-date">27/09/2025</span>
+              <div class="click-hint">
+                <i class="fas fa-search-plus"></i>
+                <span>Click để xem</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="certificate-item" onclick="openModal('cert2')">
+            <img
+              src="{{ .Site.BaseURL }}images/certificates/networking-basics.png"
+              alt="Network basic"
+            />
+            <div class="certificate-overlay">
+              <h4>Network basic</h4>
+              <p>Cisco NetAcad</p>
+              <span class="certificate-date">2025</span>
+              <div class="click-hint">
+                <i class="fas fa-search-plus"></i>
+                <span>Click để xem</span>
+              </div>
+            </div>
+          </div>
+          <div class="certificate-item" onclick="openModal('cert3')">
+            <img
+              src="{{ .Site.BaseURL }}images/certificates/javascript-essentials-2.png"
+              alt="JavaScript Essentials 2"
+            />
+            <div class="certificate-overlay">
+              <h4>JavaScript Essentials 2</h4>
+              <p>Cisco NetAcad</p>
+              <span class="certificate-date">2025</span>
+              <div class="click-hint">
+                <i class="fas fa-search-plus"></i>
+                <span>Click để xem</span>
+              </div>
             </div>
           </div>
         </div>
+      </div>
+    </section>
+  </div>
 
-        <div class="certificate-item" onclick="openModal('cert2')">
-          <img
-            src="{{ .Site.BaseURL }}images/certificates/networking-basics.png"
-            alt="Network basic"
-          />
-          <div class="certificate-overlay">
-            <h4>Network basic</h4>
-            <p>Cisco NetAcad</p>
-            <span class="certificate-date">2025</span>
-            <div class="click-hint">
-              <i class="fas fa-search-plus"></i>
-              <span>Click để xem</span>
-            </div>
-          </div>
+  <div id="lang-en" class="lang-content" style="display:none">
+    <!-- Profile Section -->
+    <section class="profile-section">
+      <div class="profile-content">
+        <div class="profile-image">
+          <img src="{{ .Site.BaseURL }}images/avatar.png" alt="Trần Gia Bảo" />
         </div>
-        <div class="certificate-item" onclick="openModal('cert3')">
-          <img
-            src="{{ .Site.BaseURL }}images/certificates/javascript-essentials-2.png"
-            alt="JavaScript Essentials 2"
-          />
-          <div class="certificate-overlay">
-            <h4>JavaScript Essentials 2</h4>
-            <p>Cisco NetAcad</p>
-            <span class="certificate-date">2025</span>
-            <div class="click-hint">
-              <i class="fas fa-search-plus"></i>
-              <span>Click để xem</span>
+        <div class="profile-info">
+          <h1 class="profile-name">Trần Gia Bảo</h1>
+          <p class="personal-slogan">
+            "Code with passion, learn with dedication, live with purpose"
+          </p>
+          <div class="contact-info">
+            <div class="contact-item">
+              <i class="fas fa-phone"></i>
+              <span>0359222640</span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-envelope"></i>
+              <span>tgbao.16102004@gmail.com</span>
+            </div>
+            <div class="contact-item">
+              <i class="fab fa-github"></i>
+              <a href="https://github.com/TG-Bao" target="_blank"
+                >github.com/TG-Bao</a
+              >
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>Thu Duc, Ho Chi Minh City</span>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- Personal Introduction -->
+    <section class="personal-intro">
+      <h2>Hello! I'm Bảo 👋</h2>
+      <p>
+        I am a 4th-year IT student with a strong passion for programming and technology. Beyond my studies, I am active in volunteer activities and personal development through various practical experiences.
+      </p>
+      <p>
+        To me, programming is not just a career but an art - where I can turn creative ideas into reality. I believe technology can bring positive changes to society, and that is what motivates me to keep learning and growing.
+      </p>
+    </section>
+
+    <!-- Education Section -->
+    <section class="education">
+      <h2>Educational Journey 🎓</h2>
+      <div class="education-item">
+        <h3>HUTECH University - Software Engineering</h3>
+        <p><strong>Timeline:</strong> 2022 - 2026 (4th Year Student)</p>
+        <p>
+          <strong>Achievements:</strong> GPA 3.62/4.0, recognized as an outstanding student for multiple semesters. This is where I gained a solid foundation in programming and software development.
+        </p>
+        <p>
+          <strong>What I learned:</strong> Beyond technical knowledge, I developed logical thinking, problem-solving skills, and a teamwork spirit. Every project and assignment is an opportunity for me to grow.
+        </p>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills-section">
+      <h2>Skills & Technology 💻</h2>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h3>Technical Skills</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">HTML</span>
+            <span class="skill-tag">CSS</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">ReactJS</span>
+            <span class="skill-tag">Angular</span>
+            <span class="skill-tag">Next.js</span>
+            <span class="skill-tag">PHP</span>
+            <span class="skill-tag">ASP.NET Core</span>
+            <span class="skill-tag">Java</span>
+            <span class="skill-tag">Node.js</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h3>Database</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">SQL Server</span>
+            <span class="skill-tag">MySQL</span>
+            <span class="skill-tag">Supabase</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h3>DevOps & Version Control</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Docker</span>
+            <span class="skill-tag">Git</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h3>Teamwork Tools</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Trello</span>
+            <span class="skill-tag">Notion</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h3>Others</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Scratch</span>
+            <span class="skill-tag">CodeKitten</span>
+            <span class="skill-tag">WordPress</span>
+            <span class="skill-tag">n8n AI agent</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h3>Soft Skills</h3>
+          <ul>
+            <li>Experience using and working with AI</li>
+            <li>English communication</li>
+            <li>Self-learning skills</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Volunteer Activities Section -->
+    <section class="volunteer-section">
+      <h2>Volunteer Activities ❤️</h2>
+      <p class="section-intro">
+        I believe that sharing and helping the community is an important part of life. Here are the meaningful volunteer activities I've participated in:
+      </p>
+
+      <div class="volunteer-grid">
+        <div class="volunteer-item">
+          <div class="volunteer-image" onclick="openModal('volunteer1')">
+            <img
+              src="{{ .Site.BaseURL }}images/volunteer/tet-gift-distribution.png"
+              alt="Tet Gift Distribution"
+            />
+            <div class="image-overlay">
+              <i class="fas fa-search-plus"></i>
+              <span>Click to view</span>
+            </div>
+          </div>
+          <div class="volunteer-content">
+            <h3>🎁 Tet Gift Distribution</h3>
+            <p><strong>Timeline:</strong> Lunar New Year 2024, 2025</p>
+            <p>
+              Participated in distributing gifts to underprivileged families, orphans, and the elderly during the Lunar New Year. Bringing joy and hope at the start of the year.
+            </p>
+          </div>
+        </div>
+
+        <div class="volunteer-item">
+          <div class="volunteer-image" onclick="openModal('volunteer2')">
+            <img
+              src="{{ .Site.BaseURL }}images/volunteer/image.png"
+              alt="Blood Donation"
+            />
+            <div class="image-overlay">
+              <i class="fas fa-search-plus"></i>
+              <span>Click to view</span>
+            </div>
+          </div>
+          <div class="volunteer-content">
+            <h3>🌊 Blood Donation</h3>
+            <p><strong>Timeline:</strong> 2021-2025</p>
+            <p>
+              Participated in blood donation to help save lives. Each time I donate blood, I feel very happy knowing I can contribute to someone's health.
+            </p>
+          </div>
+        </div>
+
+        <div class="volunteer-item">
+          <div class="volunteer-image" onclick="openModal('volunteer3')">
+            <img
+              src="{{ .Site.BaseURL }}images/volunteer/hospital-gift.png"
+              alt="Orphanage Gift Distribution"
+            />
+            <div class="image-overlay">
+              <i class="fas fa-search-plus"></i>
+              <span>Click to view</span>
+            </div>
+          </div>
+          <div class="volunteer-content">
+            <h3>🏥 Orphanage Gift Distribution</h3>
+            <p><strong>Timeline:</strong> 2023 - 2024</p>
+            <p>
+              Supporting children at orphanages and providing gifts and mental support for those in treatment. Bringing comfort and hope during difficult times.
+            </p>
+          </div>
+        </div>
+
+        <div class="volunteer-item">
+          <div class="volunteer-image" onclick="openModal('volunteer4')">
+            <img
+              src="{{ .Site.BaseURL }}images/volunteer/food-preparation.png"
+              alt="Visiting Nursing Homes & Orphanages"
+            />
+            <div class="image-overlay">
+              <i class="fas fa-search-plus"></i>
+              <span>Click to view</span>
+            </div>
+          </div>
+          <div class="volunteer-content">
+            <h3>👴👵 Nursing Homes & Orphanages</h3>
+            <p><strong>Timeline:</strong> 2023 - 2024 (Periodic)</p>
+            <p>
+              Regularly visiting and caring for the elderly in nursing homes, teaching and playing with orphaned children. Bringing love and care to those who need it most.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hobbies Section -->
+    <section class="hobbies-section">
+      <h2>Hobbies & Personal Activities 🎯</h2>
+      <p class="section-intro">
+        Besides work and study, I have hobbies and activities that help me balance my life and develop myself:
+      </p>
+      <div class="hobby-tags">
+        <span class="hobby-tag">⚽ Football</span>
+        <span class="hobby-tag">🏸 Badminton</span>
+        <span class="hobby-tag">✈️ Travel</span>
+        <span class="hobby-tag">💪 Gym</span>
+        <span class="hobby-tag">📖 Reading</span>
+        <span class="hobby-tag">🎵 Music</span>
+        <span class="hobby-tag">🎮 Gaming</span>
+        <span class="hobby-tag">☕ Cafe</span>
+      </div>
+    </section>
+
+    <!-- Awards Section -->
+    <section class="awards">
+      <h2>Milestones 🏆</h2>
+      <div class="awards-grid">
+        <div class="award-item">
+          <h3>🥉 3rd Prize HUTECH's Net Cracking Challenge - 2024</h3>
+          <p>
+            A network security competition that helped me gain a deeper understanding of cybersecurity and data protection.
+          </p>
+        </div>
+        <div class="award-item">
+          <h3>🥉 3rd Prize Faculty Mathematics IQ - 2024</h3>
+          <p>
+            A fun experience challenging logical thinking and problem-solving skills under time pressure.
+          </p>
+        </div>
+        <div class="award-item">
+          <h3>🏅 Top 6 Innovation & Creative Thinking - 2023</h3>
+          <p>
+            Where I learned to think creatively and provide breakthrough solutions for real-world problems.
+          </p>
+        </div>
+        <div class="award-item">
+          <h3>⭐ Outstanding Student of the Semester</h3>
+          <p>
+            This is not just an archivement but a motivation for me to keep striving and developing myself.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects">
+      <h2>Projects 💻</h2>
+      <div class="projects-grid">
+        <div class="project-item">
+          <h3>🚀 Intelligent Examination Management System</h3>
+          <p>
+            <strong>Timeline:</strong> 3/2025 - 5/2025 |
+            <strong>Role:</strong> Team Leader & Fullstack Developer
+          </p>
+          <p>
+            <strong>Idea:</strong> Creating a comprehensive examination management system, from student and proctor management to handling incidents and violations. Includes an AI chatbot to support students 24/7.
+          </p>
+          <p><strong>Tech Stack:</strong> HTML, CSS, JavaScript, n8n AI Agent</p>
+          <p>
+            <strong>What I learned:</strong> My first project as a team leader, where I learned to delegate tasks, manage progress, and work with AI. It felt great to see the system running smoothly!
+          </p>
+        </div>
+
+        <div class="project-item">
+          <h3>🏗️ Logistics Management System with Clean Architecture</h3>
+          <p>
+            <strong>Timeline:</strong> 5/2025 - 10/2025 |
+            <strong>Role:</strong> Fullstack Developer & Tester
+          </p>
+          <p>
+            <strong>Idea:</strong> Building a complete supply chain management system, applying Clean Architecture for easy maintenance and scalability.
+          </p>
+          <p><strong>Tech Stack:</strong> C#/.NET, Clean Architecture</p>
+          <p>
+            <strong>What I learned:</strong> First time working with Scrum, learning to write clean code, testing, and effective teamwork. This was when I truly understood software architecture!
+          </p>
+        </div>
+
+        <div class="project-item">
+          <h3>🍕 Fast Food Website - My First Competition</h3>
+          <p>
+            <strong>Timeline:</strong> 8/2023 - 10/2023 |
+            <strong>Role:</strong> Fullstack Developer
+          </p>
+          <p>
+            <strong>Idea:</strong> My first project for the "My First Website" faculty competition. A friendly fast food website interface.
+          </p>
+          <p><strong>Tech Stack:</strong> WordPress, AI Plugins</p>
+          <p>
+            <strong>What I learned:</strong> This project opened up the world of web development and AI for me. I started to understand how technology can make everything easier!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certificates Section -->
+    <section class="certificates">
+      <h2>Certification Journey 📜</h2>
+      <p class="section-intro">
+        I believe learning never stops. Here are the certificates I've earned during my growth:
+      </p>
+      <div class="certificates-grid">
+        <div class="certificate-item-text">
+          <h3>🎯 JavaScript Essentials 1 & 2 - Cisco (2025)</h3>
+          <p>
+            Two critical courses that helped me master JavaScript from basic to advanced. This is the foundation for all my web projects.
+          </p>
+        </div>
+        <div class="certificate-item-text">
+          <h3>🌐 Network Basics - Cisco NetAcad (2025)</h3>
+          <p>
+            Understanding computer networks gives me a broader perspective on how applications work over the internet.
+          </p>
+        </div>
+        <div class="certificate-item-text">
+          <h3>🗣️ TOEIC 500+ (2024)</h3>
+          <p>
+            An important English certificate, helping me access more documentation and international programming communities.
+          </p>
+        </div>
+        <div class="certificate-item-text">
+          <h3>🤝 Communication & Teamwork Skills (2025)</h3>
+          <p>
+            Equally important soft skills, helping me work more effectively in group projects.
+          </p>
+        </div>
+      </div>
+
+      <div class="certificate-gallery">
+        <h3>Certificate Images</h3>
+        <div class="certificate-grid">
+          <div class="certificate-item" onclick="openModal('cert1')">
+            <img
+              src="{{ .Site.BaseURL }}images/certificates/javascript-essentials.png"
+              alt="JavaScript Essentials 1 - Cisco"
+            />
+            <div class="certificate-overlay">
+              <h4>JavaScript Essentials 1</h4>
+              <p>Cisco NetAcad</p>
+              <span class="certificate-date">27/09/2025</span>
+              <div class="click-hint">
+                <i class="fas fa-search-plus"></i>
+                <span>Click to view</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="certificate-item" onclick="openModal('cert2')">
+            <img
+              src="{{ .Site.BaseURL }}images/certificates/networking-basics.png"
+              alt="Network basic"
+            />
+            <div class="certificate-overlay">
+              <h4>Network basic</h4>
+              <p>Cisco NetAcad</p>
+              <span class="certificate-date">2025</span>
+              <div class="click-hint">
+                <i class="fas fa-search-plus"></i>
+                <span>Click to view</span>
+              </div>
+            </div>
+          </div>
+          <div class="certificate-item" onclick="openModal('cert3')">
+            <img
+              src="{{ .Site.BaseURL }}images/certificates/javascript-essentials-2.png"
+              alt="JavaScript Essentials 2"
+            />
+            <div class="certificate-overlay">
+              <h4>JavaScript Essentials 2</h4>
+              <p>Cisco NetAcad</p>
+              <span class="certificate-date">2025</span>
+              <div class="click-hint">
+                <i class="fas fa-search-plus"></i>
+                <span>Click to view</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
 </div>
 
 <!-- Image Modal -->
@@ -456,6 +868,52 @@
     max-width: 1200px;
     margin: 0 auto;
     padding: 2rem;
+  }
+
+  /* Language Tabs */
+  .lang-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .lang-tab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border: 2px solid #667eea;
+    background: white;
+    color: #667eea;
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .lang-tab img {
+    border-radius: 2px;
+  }
+
+  .lang-tab:hover {
+    background: #f0f7ff;
+  }
+
+  .lang-tab.active {
+    background: #667eea;
+    color: white;
+  }
+
+  [data-theme="dark"] .lang-tab {
+    background: var(--bg-secondary);
+    border-color: #764ba2;
+    color: #a78bfa;
+  }
+
+  [data-theme="dark"] .lang-tab.active {
+    background: #764ba2;
+    color: white;
   }
 
   /* Profile Section */
@@ -1047,30 +1505,37 @@
     volunteer1: {
       src: `${BASE}images/volunteer/tet-gift-distribution.png`,
       caption: "Phát quà vui Tết",
+      captionEn: "Tet Gift Distribution",
     },
     volunteer2: {
       src: `${BASE}images/volunteer/image.png`,
       caption: "Hiến máu",
+      captionEn: "Blood Donation",
     },
     volunteer3: {
       src: `${BASE}images/volunteer/hospital-gift.png`,
       caption: "Phát quà ở Trại trẻ",
+      captionEn: "Orphanage Gift Distribution",
     },
     volunteer4: {
       src: `${BASE}images/volunteer/food-preparation.png`,
       caption: "Thăm trại dưỡng lão & trại trẻ mồ côi",
+      captionEn: "Nursing Homes & Orphanages",
     },
     cert1: {
       src: `${BASE}images/certificates/javascript-essentials.png`,
       caption: "JavaScript Essentials 1 - Cisco",
+      captionEn: "JavaScript Essentials 1 - Cisco",
     },
     cert2: {
       src: `${BASE}images/certificates/networking-basics.png`,
       caption: "Network Basics - Cisco NetAcad",
+      captionEn: "Network Basics - Cisco NetAcad",
     },
     cert3: {
       src: `${BASE}images/certificates/javascript-essentials-2.png`,
       caption: "JavaScript Essentials 2 - Cisco",
+      captionEn: "JavaScript Essentials 2 - Cisco",
     },
   };
 
@@ -1081,7 +1546,9 @@
     const data = imageMap[key];
     if (!data) return;
     img.src = data.src;
-    caption.textContent = data.caption;
+    // Use dynamic caption based on active language
+    const currentLang = document.querySelector('.lang-tab.active').getAttribute('onclick').includes('vi') ? 'vi' : 'en';
+    caption.textContent = currentLang === 'en' && data.captionEn ? data.captionEn : data.caption;
     modal.classList.add("show");
   }
 
@@ -1091,6 +1558,33 @@
     modal.classList.remove("show");
     img.src = "";
   }
+
+  function switchLanguage(lang) {
+    // Toggle content
+    document.getElementById('lang-vi').style.display = lang === 'vi' ? 'block' : 'none';
+    document.getElementById('lang-en').style.display = lang === 'en' ? 'block' : 'none';
+
+    // Toggle active tab
+    const tabs = document.querySelectorAll('.lang-tab');
+    tabs.forEach(tab => {
+      if (tab.getAttribute('onclick').includes(`'${lang}'`)) {
+        tab.classList.add('active');
+      } else {
+        tab.classList.remove('active');
+      }
+    });
+
+    // Save preference (optional, but good for UX)
+    localStorage.setItem('about-lang', lang);
+  }
+
+  // Restore language preference on load
+  document.addEventListener('DOMContentLoaded', () => {
+    const savedLang = localStorage.getItem('about-lang');
+    if (savedLang) {
+      switchLanguage(savedLang);
+    }
+  });
 
   // Close on backdrop click or ESC
   (function attachModalHandlers() {
